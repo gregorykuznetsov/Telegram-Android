@@ -21052,6 +21052,10 @@ public class MessagesController extends BaseController implements NotificationCe
         if (user == null && chat == null) {
             return true;
         }
+        // FOCUS PATCH: block opening channels (anti-distraction)
+        if (chat != null && ChatObject.isChannelAndNotMegaGroup(chat)) {
+            return false;
+        }
         String reason;
         if (chat != null) {
             reason = getRestrictionReason(chat.restriction_reason);
